@@ -90,7 +90,10 @@ export function checkPushStatus() {
 }
 
 export async function checkCurrentNote() {
-  if (!isLoggedIn) return;
+  if (!isLoggedIn) {
+    checkPushStatus();
+    return;
+  }
   const note = currentNote;
 
   if (pullNotes.has(note)) {
