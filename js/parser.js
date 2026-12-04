@@ -125,7 +125,11 @@ function _parseInline(s, aliases, lastPathPlaceholder) {
         return text || url;
       }
 
-      const label = text ? `${text}${LINK_ICON}` : LINK_ICON;
+      let linkText = text;
+      if (lastPathPlaceholder && text === lastPathPlaceholder) {
+        linkText = url.replace(/[?#].*$/, '').split('/').filter(Boolean).pop() || url;
+      }
+      const label = linkText ? `${linkText}${LINK_ICON}` : LINK_ICON;
       return `<a href="${escapeAttr(url)}" target="_blank">${label}</a>`;
     });
 
