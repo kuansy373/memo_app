@@ -29,13 +29,22 @@ export function initSync({ editor, preview, update, applyModeClass, updateModeLa
 export let isLoggedIn = false;
 export let isAuthChecking = true;
 
+function showAuthStatus(text, isError = false) {
+  const el = document.getElementById('auth-status');
+  el.textContent = text;
+  el.classList.toggle('error', isError);
+}
+
 export async function checkAuth() {
   try {
     const res = await fetch(`${API_BASE}/auth/status`, { credentials: 'include' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { loggedIn } = await res.json();
     isLoggedIn = loggedIn;
+    showAuthStatus(loggedIn ? 'ログイン済み' : 'ログインしていません');
   } catch (e) {
     isLoggedIn = false;
+    showAuthStatus('接続不可', true);
   } finally {
     isAuthChecking = false;
   }
