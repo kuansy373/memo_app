@@ -34,7 +34,10 @@ const preview = document.getElementById('preview');
 // ----------------------------------------
 
 function update() {
-  preview.innerHTML = parseCustomMarkdown(editor.value);
+  // ノート内の生HTMLから危険な要素・属性を除去する（リンクの target は残す）
+  preview.innerHTML = window.DOMPurify.sanitize(parseCustomMarkdown(editor.value), {
+    ADD_ATTR: ['target'],
+  });
   syncThemeRadio(preview);
   syncShortcutUI(preview);
 }
@@ -162,12 +165,19 @@ function _applyNoteSwitchResult(content, newCrumbs) {
 function renderBreadcrumbs(crumbs) {
   const header = document.querySelector('header strong');
 
-  header.innerHTML = crumbs.map((crumb, index) => {
-    if (index === crumbs.length - 1) {
-      return `<span>${crumb.name}</span>`;
+  // ノート名は URL 由来なので、HTML として解釈させず textContent で入れる
+  header.replaceChildren();
+  crumbs.forEach((crumb, index) => {
+    if (index > 0) header.append(' > ');
+    const isLast = index === crumbs.length - 1;
+    const el = document.createElement(isLast ? 'span' : 'a');
+    el.textContent = crumb.name;
+    if (!isLast) {
+      el.setAttribute('href', crumb.path);
+      el.dataset.crumbIndex = index;
     }
-    return `<a href="${crumb.path}" data-crumb-index="${index}">${crumb.name}</a>`;
-  }).join(' &gt; ');
+    header.append(el);
+  });
 
   document.getElementById('rename-btn').onclick = () => {
     handleRename(crumbs[crumbs.length - 1].path);
@@ -397,15 +407,18 @@ preview.addEventListener('keydown', e => {
 });
 
 // ----------------------------------------
-// グローバル公開（HTML の onclick から呼ばれる関数）
+// ボタンのイベント登録
 // ----------------------------------------
 
-window.togglePane = togglePane;
-window.push = push;
-window.pull = pullCurrentNote;
-window.showPushDiff = showPushDiff;
-window.showPullDiff = showPullDiff;
-window.cancelPull = cancelPull;
+const onClick = (id, handler) =>
+  document.getElementById(id).addEventListener('click', () => handler());
+
+onClick('push-btn', push);
+onClick('pull-btn', pullCurrentNote);
+onClick('push-diff-btn', showPushDiff);
+onClick('pull-diff-btn', showPullDiff);
+onClick('cancel-pull-btn', cancelPull);
+onClick('toggle-btn', togglePane);
 
 update();
 

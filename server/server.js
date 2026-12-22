@@ -178,8 +178,8 @@ app.post('/api/notes/rename', requireAuth, async (req, res) => {
     `UPDATE notes
      SET path = $2 || substring(path from length($1) + 1),
          updated_at = NOW()
-     WHERE path = $1 OR path LIKE $3`,
-    [oldPath, newPath, oldPath + '/%']
+     WHERE path = $1 OR starts_with(path, $3)`,
+    [oldPath, newPath, oldPath + '/']
   );
 
   res.json({ ok: true, updated: result.rowCount });

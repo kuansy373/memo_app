@@ -16,13 +16,14 @@
   <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
   <link id="hljs-dark"  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css" disabled>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.14/dist/purify.min.js"></script>
 </head>
 <body>
 
   <header>
     <strong></strong>
-    <button id="push-btn" onclick="push()" style="display:none;">Push</button>
-    <button id="pull-btn" onclick="pull()" style="display:none;">Pull</button>
+    <button id="push-btn" style="display:none;">Push</button>
+    <button id="pull-btn" style="display:none;">Pull</button>
     <button id="rename-btn">
       <span class="icon" aria-label="名前変更"></span>
     </button>
@@ -30,10 +31,10 @@
 
   <div id="control-row">
     <span id="mode-label">プレビュー中</span>
-    <button id="push-diff-btn" onclick="showPushDiff()" style="display:none;">Push内容を確認</button>
-    <button id="cancel-pull-btn" onclick="cancelPull()" style="display:none;">Pullしない</button>
-    <button id="pull-diff-btn" onclick="showPullDiff()" style="display:none;">Pull内容を確認</button>
-    <button class="btn-toggle" onclick="togglePane()" style="display: none;">
+    <button id="push-diff-btn" style="display:none;">Push内容を確認</button>
+    <button id="cancel-pull-btn" style="display:none;">Pullしない</button>
+    <button id="pull-diff-btn" style="display:none;">Pull内容を確認</button>
+    <button id="toggle-btn" class="btn-toggle" style="display: none;">
       <span class="btn-icon btn-icon--pen" aria-label="編集"></span>
     </button>
   </div>
