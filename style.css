@@ -34,7 +34,7 @@
   --fg-push-d-btn:   #000;
   --fg-mode-toggle:  #1c1c1c;
   --fg-preview:      #1c1c1c;
-  --fg-texxtarea:    #1c1c1c;
+  --fg-textarea:    #1c1c1c;
   --fg-link:         #2563eb;
   --fg-link-icon:    #373737;
   --fg-code:         #444;
@@ -570,7 +570,7 @@ textarea {
 #preview .hide-col.revealed:not(.masks-cell) { color: inherit; }
 #preview .hide-col.revealed:not(.masks-cell) a {
   pointer-events: auto;
-  color: var(--link);
+  color: var(--fg-link);
 }
 
 /* ----------------------------------------
@@ -627,8 +627,8 @@ details.callout > summary.callout-title {
   margin-bottom: 10px;
   width: stretch;
   font-size: 1em;
-  background: var(--bg-surface);
-  color: var(--fg-previwe);
+  background: var(--bg-input);
+  color: var(--fg-preview);
 }
 
 /* ----------------------------------------
@@ -661,7 +661,7 @@ input[type="range"] {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  color: var(--fg-previwe);
+  color: var(--fg-preview);
 }
 
 .shortcut-setting {
